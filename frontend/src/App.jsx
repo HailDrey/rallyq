@@ -7,8 +7,9 @@ import Courts from './pages/Courts';
 import Refunds from './pages/Refunds';
 import Staff from './pages/Staff';
 
-// Read API URL from environment if present, else default to localhost:5000
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+// Read API URL from environment if present, else default to localhost:5000 in development, and /_/backend in production
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '/_/backend');
+
 
 function App() {
   const [token, setToken] = useState(null);
